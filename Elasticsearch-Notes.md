@@ -76,6 +76,9 @@ Precise values with limited analysis / normalization.
 ## Possible Enhancements
 - Create strict (term) and non-strict (text) versions of search types.
   - E.g. Contains (text) and Contains (term)
+- More expressive MARC searches (starts with, etc.)
+- Spelling suggestions
+- Search highlighting
 
 ## Implementation Needs
 - Examples of trouble searches

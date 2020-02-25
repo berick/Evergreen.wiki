@@ -1,14 +1,5 @@
 # Evergreen / Elasticsearch Integration Notes
 
-## Implementation Needs
-
-- Examples of trouble searches
-- Staff-only requirements
-- List of "hand coded" searches that must be supported
-  - identifier|publisher:foo 
-  - item_type(a)
-- Specific keyword fields vs keyword blob
-
 ## Indexing Essentials
 
 ### Analyzers and Normalizers
@@ -85,4 +76,13 @@ Precise values with limited analysis / normalization.
 ## Possible Enhancements
 - Create strict (term) and non-strict (text) versions of search types.
   - E.g. Contains (text) and Contains (term)
+
+## Implementation Needs
+- Examples of trouble searches
+- Staff-only requirements
+- List of "hand coded" searches that must be supported
+  - identifier|publisher:foo 
+  - item_type(a)
+- Specific keyword fields vs keyword blob
+
 

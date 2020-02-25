@@ -1,2 +1,88 @@
-# Evergreen Elasticsearch Integration Working Notes
+# Evergreen / Elasticsearch Integration Notes
+
+## Implementation Needs
+
+- Examples of trouble searches
+- Staff-only requirements
+- List of "hand coded" searches that must be supported
+  - identifier|publisher:foo 
+  - item_type(a)
+- Specific keyword fields vs keyword blob
+
+## Indexing Essentials
+
+### Analyzers and Normalizers
+- Language analyzers (text)
+  - stemming
+- Asciifolding
+  - mapping 'GrandPré' to 'GrandPre'
+- Lowercase
+- "stripdots"
+  - R.E.M. => REM
+- "spacedots"
+  - R.E.M. => R E M
+
+### Two Primary Index Types
+
+#### Text Indexes
+
+##### Analysis
+- Language
+- Asciifolding
+- "stripdots"
+- "spacedots"
+
+##### Catalog Uses
+- Contains
+- Does not contain 
+- Contains Phrase
+- MARC value
+
+#### Term Indexes
+
+Precise values with limited analysis / normalization.
+
+##### Analysis
+- Lowercase normalization only
+
+##### Catalog Uses
+- Matches Exactly
+- Starts With
+- MARC tag / subfield
+- All Filters
+
+### Index Example: Title and Title Proper
+
+- title
+  - term index
+- title.text
+  - text with language analysis
+- title.text_folded
+  - text index with asciifolding
+- title.text_stripdots
+  - text index with 'stripdots' normalizer
+- title.text_spacedots
+  - text index with 'spacedots' normalizer
+- title.text\*
+  - all text variations
+- title|proper
+- title|proper.text
+- title|proper.text_folded
+- title|proper.text_stripdots
+- title|proper.text_spacedots
+- title|proper.text\*
+  - all text variations
+
+### Complex (Hand-Coded) Search Examples
+
+- harry potter
+  - defautls to 'keyword.text' search.
+- title|proper.text\*:piano
+- author.text\*:GrandPré
+- au:((johann brahms) OR (wolfgang mozart))
+- su:history
+
+## Possible Enhancements
+- Create strict (term) and non-strict (text) versions of search types.
+  - E.g. Contains (text) and Contains (term)
 

@@ -54,22 +54,22 @@ Precise values with limited analysis / normalization.
   - text index with 'stripdots' normalizer
 - title.text_spacedots
   - text index with 'spacedots' normalizer
-- title.text\*
+- title.text\\*
   - all text variations
 - title|proper
 - title|proper.text
 - title|proper.text_folded
 - title|proper.text_stripdots
 - title|proper.text_spacedots
-- title|proper.text\*
+- title|proper.text\\*
   - all text variations
 
 ### Complex (Hand-Coded) Search Examples
 
 - harry potter
   - defautls to 'keyword.text' search.
-- title|proper.text\*:piano
-- author.text\*:GrandPré
+- title|proper.text\\*:piano
+- author.text\\*:GrandPré
 - au:((johann brahms) OR (wolfgang mozart))
 - su:history
 

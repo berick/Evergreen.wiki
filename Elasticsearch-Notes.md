@@ -3,7 +3,7 @@
 ## Indexing Essentials
 
 ### Analyzers and Normalizers
-- Language analyzers (text)
+- Language analyzers
   - stemming
 - Asciifolding
   - mapping 'GrandPré' to 'GrandPre'

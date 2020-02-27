@@ -88,6 +88,8 @@ Precise values with limited analysis / normalization.
   - item_type(a)
 - More details on desired MARC searches
 - Specific keyword fields vs keyword blob
+- Specific (e.g.) title fields vs title blob
+  - 'blob' meaning index the same values, but lump them all under 'title' instead of having title|proper, title|maintitle, etc.
 
 ## Useful Tricks
 ```sh

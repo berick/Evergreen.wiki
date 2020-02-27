@@ -86,6 +86,7 @@ Precise values with limited analysis / normalization.
 - List of "hand coded" searches that must be supported
   - identifier|publisher:foo 
   - item_type(a)
+- More details on desired MARC searches
 - Specific keyword fields vs keyword blob
 
 ## Useful Tricks

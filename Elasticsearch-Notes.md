@@ -97,9 +97,15 @@ sudo apt install jq
 BIB_INDEX="bib-search-1" # chnage to suit
 
 curl -s http://localhost:9200/$BIB_INDEX/_doc/307455 | jq -C . | less -R
+
 curl -s http://localhost:9200/$BIB_INDEX/_count | jq -C . | less -R
+
 curl -s http://localhost:9200/$BIB_INDEX/_search?q=title.text\\*:potter | jq -C . | less -R
+
 curl -s "http://localhost:9200/$BIB_INDEX/_search?q=au:(mozart%20OR%20bach)" | jq -C . | less -R
+
+curl -X POST http://localhost:9200/$BIB_INDEX/_search -H 'Content-Type: application/json' -d'{"suggest": {"text": "redy player one", "my-suggest-1": {"term" : {"field" : "title"}}}}'
+
 ```
 
 

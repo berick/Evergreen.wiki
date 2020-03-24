@@ -94,7 +94,7 @@ Precise values with limited analysis / normalization.
 ## Useful Tricks
 ```sh
 sudo apt install jq
-BIB_INDEX="bib-search-1" # chnage to suit
+BIB_INDEX="bib-search-1" # change to suit
 
 curl -s http://localhost:9200/$BIB_INDEX/_doc/307455 | jq -C . | less -R
 

@@ -72,7 +72,7 @@ Precise values with limited analysis / normalization.
 - author.text\\*:GrandPré
 - au:((johann brahms) OR (wolfgang mozart))
 - su:history
-- author:*owlin*
+- author:\*owlin\*
   - term search with wildcard
 - mattype:h
 

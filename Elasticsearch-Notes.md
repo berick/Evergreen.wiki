@@ -79,6 +79,7 @@ Precise values with limited analysis / normalization.
 - More expressive MARC searches (starts with, etc.)
 - Spelling suggestions
 - Search highlighting
+- Synonyms
 
 ## Implementation Needs
 - Examples of trouble searches

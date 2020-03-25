@@ -70,6 +70,7 @@ Precise values with limited analysis / normalization.
   - defautls to 'keyword.text' search.
 - title|proper.text\\*:piano
 - author.text\\*:GrandPré
+- au:Janelle Monáe
 - au:((johann brahms) OR (wolfgang mozart))
 - su:history
 - author:\*owlin\*

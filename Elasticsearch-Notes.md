@@ -72,6 +72,8 @@ Precise values with limited analysis / normalization.
 - author.text\\*:GrandPré
 - au:((johann brahms) OR (wolfgang mozart))
 - su:history
+- author:*owlin*
+  - term search with wildcard
 
 ## Possible Enhancements
 - Create strict (term) and non-strict (text) versions of search types.

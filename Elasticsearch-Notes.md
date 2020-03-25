@@ -74,6 +74,7 @@ Precise values with limited analysis / normalization.
 - su:history
 - author:*owlin*
   - term search with wildcard
+- mattype:h
 
 ## Possible Enhancements
 - Create strict (term) and non-strict (text) versions of search types.

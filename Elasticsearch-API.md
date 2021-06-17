@@ -12,7 +12,7 @@
 
 ## Query Example
 
-This query search for records whose title contains the words "true" and "crime", limited to records that have a "mattype" value of "a" (Book at KCLS) and sorts the results by publication date descending.  A secondary sort is added for consistent results for records that share a pub date.  The results are limited to 10, starting at offset 0.
+This query searches for records whose title contains the words "true" and "crime", limited to records that have a "mattype" value of "a" (Book at KCLS) and sorts the results by publication date descending.  A secondary sort is added for consistent results for records that share a pub date.  The results are limited to 10, starting at offset 0.
 
 ```json
 {

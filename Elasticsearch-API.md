@@ -2,10 +2,43 @@
 
 ## API Structure
 
-Service: open-ils.search
-Method for patrons: open-ils.search.elastic.bib_search
-Method for staff: open-ils.search.elastic.bib_search.staff
-1st Parameter: An Elasticsearch query as JSON.  See https://www.elastic.co/guide/en/elasticsearch/reference/6.8/query-dsl.html
+* Service: open-ils.search
+* Method for patrons: open-ils.search.elastic.bib_search
+* Method for staff: open-ils.search.elastic.bib_search.staff
+* 1st Parameter: An Elasticsearch query as JSON.  
+  * See https://www.elastic.co/guide/en/elasticsearch/reference/6.8/query-dsl.html
+* 2nd Parameter: An optional library filter clause using a library's org unit ID.
+  * E.g. `{"search_org":1492}`
+
+## Query Example
+
+This query performs a title search for "true crime", limited to records that have a "mattype" value of "a" (Book at KCLS) and sorts the results by publication date descending.  A secondary sort is added for consistent results for records that share a pub date.
+
+```json
+{
+  "size":10,
+  "from":0,
+  "sort":[
+    {"pubdate":"desc"},
+    {"id":"desc"}
+  ],
+  "query":{
+    "bool":{
+      "must":{
+        "multi_match":{
+          "query":"true crime",
+          "fields":["title.text*"],
+          "operator":"and",
+          "type":"most_fields"
+        }
+      },
+      "filter":{
+        "term":{"mattype":"a"}
+      }
+    }
+  }
+}
+```
 
 
 ## Gateway Example

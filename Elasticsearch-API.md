@@ -12,7 +12,7 @@
 
 ## Query Example
 
-This query performs a title search for "true crime", limited to records that have a "mattype" value of "a" (Book at KCLS) and sorts the results by publication date descending.  A secondary sort is added for consistent results for records that share a pub date.
+This query search for records whose title contains the words "true" and "crime", limited to records that have a "mattype" value of "a" (Book at KCLS) and sorts the results by publication date descending.  A secondary sort is added for consistent results for records that share a pub date.  The results are limited to 10, starting at offset 0.
 
 ```json
 {
@@ -40,6 +40,35 @@ This query performs a title search for "true crime", limited to records that hav
 }
 ```
 
+## Query Example 2
+
+This query searches for records whose title starts with "harry potter" and whose author contains the word "rowling".  The records are sorted by highest match score.
+
+```json
+{
+  "size":10,
+  "from":0,
+  "sort":[
+    {"_score":"desc"},
+    {"id":"desc"}
+  ],
+  "query":{
+    "bool":{
+      "must":[
+        {"prefix":{"title":"harry potter"}},
+        {
+          "multi_match":{
+            "query":"rowling",
+            "fields":["author.text*"],
+            "operator":"and",
+            "type":"most_fields"
+          }
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Gateway Example
 

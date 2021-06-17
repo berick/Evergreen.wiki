@@ -8,6 +8,7 @@
 * 1st Parameter: An Elasticsearch query as JSON.  
   * See https://www.elastic.co/guide/en/elasticsearch/reference/6.8/query-dsl.html
 * 2nd Parameter: An optional library filter clause using a library's org unit ID.
+  * This determines whether to show all results in the consortium or just those for a specific branch/system.
   * E.g. `{"search_org":1492}`
 
 ## Query Example
